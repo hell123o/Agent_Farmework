@@ -1,0 +1,12 @@
+autogen-agentchat
+autogen-ext
+ollama
+fastapi
+uvicorn
+python-dotenv
+rich
+loguru
+pydantic
+redis
+chromadb
+sentence-transformers
