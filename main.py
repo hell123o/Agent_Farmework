@@ -1,11 +1,12 @@
 import asyncio
 
 from app.factory.agent_factory import AgentFactory
-
+from app.runtime.agent_runtime import ConversationManager
 
 async def main():
 
-    runtime = AgentRuntime()
+    agent = AgentFactory.create_assistant()
+    runtime = ConversationManager(agent)
 
     while True:
 
@@ -14,9 +15,7 @@ async def main():
         if user == "exit":
             break
 
-        result = await agent.run(task=user)
-
-        print(result.messages[-1].content)
-
+        result = await runtime.chat(user)
+        print(result)
 
 asyncio.run(main())
