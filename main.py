@@ -5,7 +5,7 @@ from app.factory.agent_factory import AgentFactory
 
 async def main():
 
-    agent = AgentFactory.create_assistant()
+    runtime = AgentRuntime()
 
     while True:
 
