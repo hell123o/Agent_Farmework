@@ -2,11 +2,9 @@ from autogen_agentchat.agents import AssistantAgent
 
 from app.models.model_client import create_model
 from app.prompts.prompt_loader import PromptLoader
+from app.registry.tool_registry import ToolRegistry
 
-from tools.time_tool import get_time
-from tools.calculator import calculator
-from tools.file_tool import read_file
-
+from app.loader.tool_loader import ToolLoader
 
 class AgentFactory:
 
@@ -14,18 +12,14 @@ class AgentFactory:
     def create_assistant():
 
         model = create_model()
-
-        tools = [
-            get_time,
-            calculator,
-            read_file,
-        ]
+        
+        ToolLoader.load()
 
         prompt = PromptLoader.load("assistant")
 
         return AssistantAgent(
             name="assistant",
             model_client=model,
-            tools=tools,
+            tools = ToolRegistry.all(),
             system_message=prompt,
         )
